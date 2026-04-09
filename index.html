@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stoic Wisdom</title>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <style>
+        body {
+            background-color: #121212;
+            color: #e0e0e0;
+            font-family: 'Georgia', serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+        #quote-container {
+            padding: 40px;
+            min-height: 150px;
+        }
+        #quote {
+            font-size: 1.5rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        #author {
+            font-size: 1rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        button {
+            margin-top: 50px;
+            padding: 15px 30px;
+            background: transparent;
+            color: white;
+            border: 1px solid #444;
+            border-radius: 5px;
+            cursor: pointer;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+        }
+        button:active {
+            background: #222;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="quote-container">
+        <div id="quote">"The soul becomes dyed with the color of its thoughts."</div>
+        <div id="author">Marcus Aurelius</div>
+    </div>
+
+    <button onclick="newQuote()">NEW REFLECTION</button>
+
+    <script>
+        const quotes = [
+            { text: "Waste no more time arguing what a good man should be. Be one.", author: "Marcus Aurelius" },
+            { text: "We suffer more often in imagination than in reality.", author: "Seneca" },
+            { text: "He who is brave is free.", author: "Epictetus" },
+            { text: "The best revenge is to be unlike him who performed the injury.", author: "Marcus Aurelius" },
+            { text: "Difficulties strengthen the mind, as labor does the body.", author: "Seneca" },
+            { text: "Small reforms lead to big results.", author: "Leadership" }
+        ];
+
+        function newQuote() {
+            const randomIndex = Math.floor(Math.random() * quotes.length);
+            document.getElementById('quote').innerText = `"${quotes[randomIndex].text}"`;
+            document.getElementById('author').innerText = quotes[randomIndex].author;
+        }
+    </script>
+</body>
+</html>
